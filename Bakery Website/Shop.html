@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bakery Shop</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:"Poppins",sans-serif;
+    }
+
+    body{
+        background:#fafafa;
+        color:#333;
+    }
+
+    /* Top bar */
+    .top-bar{
+        background:#fff2e6;
+        padding:8px 20px;
+        display:flex;
+        justify-content:space-between;
+        font-size:14px;
+    }
+
+    /* Navbar */
+    header{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        padding: 10px 20px;
+        background:white;
+        border-bottom:1px solid #eee;
+    }
+    header .logo{
+        display:flex;
+        align-items:center;
+        font-size:28px;
+        font-weight:600;
+        color:#ff497c;
+    }
+    header .search-box{
+        display:flex;
+        align-items:center;
+        border:1px solid #ddd;
+        border-radius:20px;
+        padding:5px 15px;
+    }
+    .search-box input{
+        border:none;
+        outline:none;
+        padding:8px;
+        width:200px;
+    }
+    nav a{
+        margin:0 10px;
+        color:#444;
+        text-decoration:none;
+    }
+
+    /* Banner */
+    .banner img{
+        width:100%;
+        height:300px;
+        object-fit:cover;
+    }
+
+    /* Layout */
+    .container{
+        display:flex;
+        padding:20px;
+        gap:20px;
+    }
+
+    /* Sidebar */
+    .sidebar{
+        width:22%;
+        background:white;
+        padding:20px;
+        border-radius:10px;
+        border:1px solid #eee;
+        height:fit-content;
+    }
+    .sidebar h3{
+        margin-bottom:10px;
+        font-size:18px;
+    }
+    .sidebar label{
+        display:block;
+        margin:6px 0;
+        font-size:15px;
+    }
+
+    /* Products Grid */
+    .products{
+        width:78%;
+    }
+    .products h2{
+        text-align:center;
+        margin-bottom:20px;
+    }
+
+    .grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fill, minmax(230px,1fr));
+        gap:20px;
+    }
+
+    .card{
+        background:white;
+        border-radius:10px;
+        overflow:hidden;
+        border:1px solid #eee;
+        position:relative;
+    }
+    .card img{
+        width:100%;
+        height:180px;
+        object-fit:cover;
+    }
+    .card .heart{
+        position:absolute;
+        top:10px;
+        right:10px;
+        font-size:20px;
+        color:#ff497c;
+        cursor:pointer;
+    }
+    .card-body{
+        padding:15px;
+        text-align:center;
+    }
+    .price{
+        font-weight:600;
+        margin-bottom:10px;
+    }
+    .btn{
+        width:100%;
+        background:#ff007f;
+        padding:10px;
+        color:white;
+        border:none;
+        border-radius:6px;
+        cursor:pointer;
+        margin-top:10px;
+    }
+
+    /* Footer */
+    footer{
+        background:white;
+        padding:30px 20px;
+        margin-top:40px;
+        border-top:1px solid #eee;
+        display:flex;
+        justify-content:space-between;
+        flex-wrap:wrap;
+        gap:30px;
+    }
+    footer .col{
+        width:200px;
+    }
+    footer a{
+        display:block;
+        text-decoration:none;
+        color:#333;
+        margin:5px 0;
+        font-size:14px;
+    }
+    .footer-end{
+        text-align:center;
+        padding:15px;
+        font-size:13px;
+        color:#777;
+    }
+
+    @media(max-width:768px){
+        .container{
+            flex-direction:column;
+        }
+        .sidebar, .products{
+            width:100%;
+        }
+        header{
+            flex-direction:column;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+    <span>Free Delivery Above ₹999</span>
+    <span>Get 25% Off for first order</span>
+    <span>Call: 123-456-789</span>
+</div>
+
+<header>
+    <div class="logo">Bakery</div>
+
+    <div class="search-box">
+        <input type="text" placeholder="Search product">
+        <i class="fa fa-search"></i>
+    </div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Shop</a>
+        <a href="#">Categories</a>
+        <a href="#">Gallery</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact</a>
+        <i class="fa fa-heart"></i>
+        <i class="fa fa-cart-shopping"></i>
+    </nav>
+</header>
+
+<!-- Banner -->
+<div class="banner">
+    <img src="Homemade pastries and cakes in pastry shop _ Premium AI-generated image 2.jpg" alt="">
+</div>
+
+<!-- Main Layout -->
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h3>Filter Options</h3>
+
+        <h4>Category</h4>
+        <label><input type="checkbox"> Cakes</label>
+        <label><input type="checkbox"> Pastries</label>
+        <label><input type="checkbox"> Breads</label>
+        <label><input type="checkbox"> Cookies & Biscuits</label>
+
+        <br><h4>Price</h4>
+        <label>₹56 - ₹345</label>
+
+        <br><h4>Availability</h4>
+        <label><input type="checkbox"> In Stock</label>
+        <label><input type="checkbox"> Out of Stock</label>
+
+        <br><h4>Ratings</h4>
+        <label><input type="checkbox"> 5 Star</label>
+        <label><input type="checkbox"> 4 Star & Above</label>
+
+        <button class="btn">Submit</button>
+    </div>
+
+    <!-- Products -->
+    <div class="products">
+        <h2>Shop Categories</h2>
+
+        <div class="grid">
+
+            <!-- Card -->
+            <div class="card">
+                <i class="fa-regular fa-heart heart"></i>
+                <img src="decorated doughnuts,food,gourmet desserts,donut… 1.jpg">
+                <div class="card-body">
+                    <h4>Pastries</h4>
+                    <div class="price">₹349</div>
+                    <a href="checkout.html"><button class="btn">Buy now</button></a>
+                </div>
+            </div>
+
+            <div class="card">
+                <i class="fa-regular fa-heart heart"></i>
+                <img src="aef2fbe6-dabf-4bfb-99e7-940853ecd7f6 1.jpg">
+                <div class="card-body">
+                    <h4>Bread & Biscuits</h4>
+                    <div class="price">₹747</div>
+                    <button class="btn">Buy now</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <i class="fa-regular fa-heart heart"></i>
+                <img src="ice cream,cake,yummy,ice cream… 1.jpg">
+                <div class="card-body">
+                    <h4>Birthday Cakes Butter</h4>
+                    <div class="price">₹658</div>
+                    <button class="btn">Buy now</button>
+                </div>
+
+            </div>
+
+            <!-- Add more cards as needed... -->
+
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="col">
+        <h3>Bakery</h3>
+        <a>Customer Service</a>
+        <a>My Account</a>
+        <a>FAQ</a>
+        <a>Return</a>
+    </div>
+    <div class="col">
+        <h3>Company</h3>
+        <a>About Us</a>
+        <a>Blogs</a>
+        <a>Contact Us</a>
+        <a>Career</a>
+    </div>
+    <div class="col">
+        <h3>Information</h3>
+        <a>Privacy</a>
+        <a>Terms & Conditions</a>
+        <a>Feedback</a>
+    </div>
+    <div class="col">
+        <h3>Contact</h3>
+        <a>Mobile: 123-456-789</a>
+        <a>Email: Bakery@gmail.com</a>
+        <a>Address: North City-001</a>
+    </div>
+</footer>
+
+<div class="footer-end">
+    © 2025 Bakery. All rights reserved.
+</div>
+
+<script>
+    // Heart button toggle
+    document.querySelectorAll(".heart").forEach(btn=>{
+        btn.addEventListener("click",()=>{
+            btn.classList.toggle("fa-solid");
+        });
+    });
+</script>
+
+</body>
+</html>

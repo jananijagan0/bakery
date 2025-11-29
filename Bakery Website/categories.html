@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bakery Website</title>
+
+<style>
+/* ---------------- GLOBAL STYLES ---------------- */
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #fff;
+    color: #333;
+}
+
+a { text-decoration: none; color: inherit; }
+
+.top-bar {
+    background: #f9efe5;
+    padding: 10px 20px;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 40px;
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.logo-circle {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 2px solid #d8bca7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+}
+
+nav a {
+    margin: 0 12px;
+    font-size: 16px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    padding: 6px 12px;
+    width: 250px;
+}
+
+.search-box input {
+    border: none;
+    width: 100%;
+    outline: none;
+}
+
+.icon-bar i {
+    font-size: 20px;
+    margin-left: 15px;
+    cursor: pointer;
+}
+
+/* BANNER IMAGE */
+.banner {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    gap: 80px;
+}
+
+/* CATEGORY SECTION */
+.container {
+    padding: 40px 60px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+/* PRODUCT CARD */
+.card {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    transition: 0.3s;
+}
+
+.card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+
+.card img {
+    width: 100%;
+    height: 200px;
+    
+    gap: 8opx;
+}
+
+.card-content {
+    padding: 15px;
+}
+
+.card-title {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.price {
+    color: #000;
+    font-weight: 600;
+}
+
+.buy-btn {
+    display: block;
+    margin-top: 10px;
+    background: hotpink;
+    padding: 10px;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+}
+
+.like-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #fff;
+    padding: 5px;
+    border-radius: 50%;
+}
+
+/* FOOTER */
+footer {
+    margin-top: 60px;
+    background: #f8f6f4;
+    padding: 40px 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 20px;
+}
+
+footer h3 { font-size: 18px; }
+
+footer a {
+    display: block;
+    font-size: 14px;
+    padding: 4px 0;
+}
+
+footer .logo-footer {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/* MOBILE FIXES */
+@media(max-width:768px){
+    header { flex-direction: column; gap: 10px; }
+    .container { padding: 20px; }
+}
+</style>
+
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <span>Free Deliver Above 999</span>
+    <span>Get 25% Off for first order</span>
+    <span>Call: 123-456-789</span>
+</div>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">
+        <div class="logo-circle">Bakery</div>
+    </div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Shop</a>
+        <a href="#">Categories</a>
+        <a href="#">Gallery</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact us</a>
+    </nav>
+
+    <div class="search-box">
+        <input type="text" placeholder="Search product">
+        <i class="fa fa-search"></i>
+    </div>
+
+    <div class="icon-bar">
+        <i class="fa-regular fa-heart"></i>
+        <i class="fa fa-shopping-cart"></i>
+        <i class="fa-regular fa-user"></i>
+    </div>
+</header>
+
+<!-- BANNER -->
+<img src="Homemade pastries and cakes in pastry shop _ Premium AI-generated image 2.jpg" class="banner">
+
+<!-- CATEGORY SECTION -->
+<div class="container">
+    <h2>Categories</h2>
+
+    <div class="category-grid">
+
+        <!-- ITEM CARD -->
+        <div class="card">
+            <img src="decorated doughnuts,food,gourmet desserts,donut… 1.jpg">
+            <div class="card-content">
+                <div class="card-title">Pastries</div>
+                <div class="price">$349</div>
+                <a class="buy-btn">Buy Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="Delicious buttery croissant pastry baked breakfast… 4.jpg">
+            <div class="card-content">
+                <div class="card-title">Bread & Biscuits</div>
+                <div class="price">$747</div>
+                <a class="buy-btn">Buy Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="ice cream,cake,yummy,ice cream… 1.jpg">
+            <div class="card-content">
+                <div class="card-title">Birthday Cakes Butter</div>
+                <div class="price">$658</div>
+                <a class="buy-btn">Buy Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="decorated doughnuts,food,gourmet desserts,donut… 1.jpg">
+            <div class="card-content">
+                <div class="card-title">Pastries</div>
+                <div class="price">$349</div>
+                <a class="buy-btn">Buy Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="Delicious buttery croissant pastry baked breakfast… 4.jpg">
+            <div class="card-content">
+                <div class="card-title">Bread & Biscuits</div>
+                <div class="price">$747</div>
+                <a class="buy-btn">Buy Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="ice cream,cake,yummy,ice cream… 1.jpg">
+            <div class="card-content">
+                <div class="card-title">Birthday Cakes Butter</div>
+                <div class="price">$658</div>
+                <a class="buy-btn">Buy Now</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div>
+        <div class="logo-footer">Bakery</div>
+        <p>© 2025 Bakery.co<br>All rights reserved.</p>
+    </div>
+
+    <div>
+        <h3>Customer Service</h3>
+        <a href="#">My Account</a>
+        <a href="#">Checkup</a>
+        <a href="#">FAQ</a>
+        <a href="#">Return</a>
+    </div>
+
+    <div>
+        <h3>Company</h3>
+        <a href="#">About us</a>
+        <a href="#">Blogs</a>
+        <a href="#">Contact us</a>
+        <a href="#">Career</a>
+    </div>
+
+    <div>
+        <h3>Information</h3>
+        <a href="#">Privacy</a>
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Feedback</a>
+        <br>
+        <p><b>Mobile:</b> 123-456-789<br>
+        <b>Email:</b> Email_Bakery@gmail.com<br>
+        <b>Address:</b> 12 North city-001</p>
+    </div>
+</footer>
+
+</body>
+</html>

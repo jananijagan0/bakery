@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Track Your Order - Bakery</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #fff;
+    }
+
+    /* Header */
+    .top-bar {
+        text-align: center;
+        padding: 6px 0;
+        background: #f8f1df;
+        font-size: 14px;
+    }
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px;
+        border-bottom: 1px solid #eee;
+    }
+
+    header .logo {
+        font-size: 26px;
+        font-weight: bold;
+        color: #d14b39;
+    }
+
+    nav a {
+        margin: 0 12px;
+        text-decoration: none;
+        color: #333;
+        font-size: 15px;
+    }
+
+    /* Page Title */
+    h2 {
+        text-align: center;
+        margin-top: 25px;
+        font-size: 24px;
+    }
+
+    .order-id {
+        text-align: center;
+        margin-top: 5px;
+        font-size: 15px;
+        color: #333;
+    }
+
+    /* Order timeline */
+    .timeline-box {
+        width: 80%;
+        background: #e4c79f;
+        padding: 25px;
+        margin: 35px auto;
+        border-radius: 10px;
+        text-align: center;
+    }
+
+    .timeline-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 5px;
+        font-size: 14px;
+    }
+
+    .timeline-step {
+        padding: 10px 0;
+        font-weight: bold;
+    }
+
+    /* Order Card */
+    .order-item {
+        width: 80%;
+        margin: 25px auto;
+        padding: 15px;
+        border: 1px solid #ccc;
+        display: flex;
+        align-items: center;
+        border-radius: 10px;
+    }
+
+    .order-item img {
+        width: 100px;
+        border-radius: 10px;
+        margin-right: 20px;
+    }
+
+    .order-item .name {
+        font-size: 18px;
+        font-weight: bold;
+        flex: 1;
+    }
+
+    .order-item .date {
+        font-size: 14px;
+        margin-right: 20px;
+    }
+
+    .order-item .price {
+        font-size: 18px;
+        font-weight: bold;
+        color: green;
+    }
+
+    /* Footer */
+    footer {
+        background: #f8f1df;
+        margin-top: 50px;
+        padding: 35px 30px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        font-size: 14px;
+    }
+
+    footer h4 {
+        margin-bottom: 10px;
+    }
+
+    footer a {
+        display: block;
+        margin: 3px 0;
+        text-decoration: none;
+        color: #333;
+    }
+
+    .footer-bottom {
+        text-align: center;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    @media(max-width: 768px) {
+        .timeline-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        footer {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+        .order-item {
+            flex-direction: column;
+            text-align: center;
+        }
+        .order-item img {
+            margin-bottom: 15px;
+        }
+    }
+</style>
+
+</head>
+<body>
+
+<div class="top-bar">Free Delivery Above ₹999 &nbsp; | &nbsp; Get 25% Off for first order</div>
+
+<header>
+    <div class="logo">Bakery</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Shop</a>
+        <a href="#">Categories</a>
+        <a href="#">Gallery</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact</a>
+    </nav>
+</header>
+
+<h2>Track Your Order</h2>
+<div class="order-id">Order Id: SJKD456FH</div>
+
+<!-- Timeline -->
+<div class="timeline-box">
+    <div class="timeline-grid">
+        <div class="timeline-step">Order Placed<br>28 June 2025<br>11 AM</div>
+        <div class="timeline-step">Accepted<br>28 June 2025<br>11:15 AM</div>
+        <div class="timeline-step">In Progress<br><u>Expected</u><br>28 June 2025</div>
+        <div class="timeline-step">On The Way<br><u>Expected</u><br>28 June 2025</div>
+        <div class="timeline-step">Delivered<br><u>Expected</u><br>28 June 2025</div>
+    </div>
+</div>
+
+<!-- Order item -->
+<div class="order-item">
+    <img src="https://i.imgur.com/yu1v0nQ.png" alt="Cake">
+    <div class="name">Birthday Browny Mac</div>
+    <div class="date">22 August 2025</div>
+    <div class="price">₹850</div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div>
+        <h4>Customer Service</h4>
+        <a href="#">My Account</a>
+        <a href="#">FAQ</a>
+        <a href="#">Return</a>
+    </div>
+
+    <div>
+        <h4>Company</h4>
+        <a href="#">About us</a>
+        <a href="#">Blogs</a>
+        <a href="#">Contact us</a>
+        <a href="#">Career</a>
+    </div>
+
+    <div>
+        <h4>Our Information</h4>
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Customer Feedback</a>
+        <p>Mobile: 123-456-789</p>
+        <p>Email: Bakery@gmail.com</p>
+        <p>Address: 12, North City-001</p>
+    </div>
+</footer>
+
+<div class="footer-bottom">
+    © 2025 Bakery Co. All rights reserved |
+    <a href="#">Terms & Conditions</a> |
+    <a href="#">Privacy Policy</a>
+</div>
+
+</body>
+</html>

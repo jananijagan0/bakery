@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bakery Cart</title>
+
+<style>
+    body{
+        margin:0;
+        font-family: Arial, sans-serif;
+        background:#fbf1ef;
+    }
+
+    /* Header Top Bar */
+    .top-bar{
+        padding:10px 0;
+        background:#f7eee8;
+        display:flex;
+        justify-content:space-between;
+        font-size:14px;
+        padding:10px 40px;
+    }
+
+    /* Navigation */
+    nav{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        background:white;
+        padding:10px 30px;
+        box-shadow:0 1px 5px rgba(0,0,0,0.1);
+    }
+    nav ul{
+        list-style:none;
+        display:flex;
+        gap:25px;
+    }
+    nav ul li{
+        cursor:pointer;
+        font-size:16px;
+    }
+
+    /* Cart Table */
+    .cart-section{
+        width:90%;
+        margin:30px auto;
+        background:white;
+        padding:20px;
+        border-radius:10px;
+    }
+    table{
+        width:100%;
+        border-collapse:collapse;
+    }
+    th,td{
+        padding:15px;
+        border-bottom:1px solid #ddd;
+    }
+    .qty-btn{
+        padding:5px 10px;
+        background:#eee;
+        border:none;
+        cursor:pointer;
+    }
+
+    /* Order Summary */
+    .summary-box{
+        background:white;
+        width:270px;
+        padding:20px;
+        border-radius:10px;
+        margin-top:20px;
+        border:1px solid #ccc;
+    }
+    .flex{
+        display:flex;
+        justify-content:space-between;
+        margin:8px 0;
+    }
+    .grand-total{
+        font-size:20px;
+        font-weight:bold;
+    }
+    .checkout-btn{
+        width:100%;
+        padding:10px;
+        margin-top:15px;
+        background:#000;
+        color:white;
+        border:none;
+        border-radius:6px;
+        cursor:pointer;
+    }
+
+    /* Footer */
+    footer{
+        background:white;
+        padding:40px;
+        margin-top:40px;
+    }
+    .footer-section{
+        display:flex;
+        justify-content:space-around;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div>Free Delivery Above 999</div>
+    <div>Get 25% Off For First Order</div>
+    <div>Call: 123-456-789</div>
+</div>
+
+<!-- Navbar -->
+<nav>
+    <h2 style="font-family:Georgia;">Bakery</h2>
+    <ul>
+        <li>Home</li>
+        <li>Shop</li>
+        <li>Categories</li>
+        <li>Gallery</li>
+        <li>Blog</li>
+        <li>Contact Us</li>
+    </ul>
+    <div>❤️ 🛒 👤</div>
+</nav>
+
+<!-- Cart Section -->
+<div class="cart-section">
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Names</th>
+            <th>Quantity</th>
+            <th>Price</th>
+        </tr>
+
+        <tr>
+            <td><img src="https://i.imgur.com/eY1ZV9Y.jpeg" width="100"></td>
+            <td>Birthday Browny Mac</td>
+            <td>
+                <button class="qty-btn" onclick="decrease()">−</button>
+                <span id="qty">1</span>
+                <button class="qty-btn" onclick="increase()">+</button>
+            </td>
+            <td>₹<span id="price">850</span></td>
+        </tr>
+    </table>
+
+    <div class="summary-box">
+        <h3>Order Summary</h3>
+
+        <div class="flex"><span>Items</span><span>1</span></div>
+        <div class="flex"><span>Subtotal</span><span>₹1000</span></div>
+        <div class="flex"><span>Shipping</span><span>₹0</span></div>
+        <div class="flex"><span>Taxes</span><span>₹0</span></div>
+        <div class="flex"><span>Coupon Discount</span><span>₹150</span></div>
+
+        <hr>
+
+        <div class="flex grand-total"><span>Total</span><span>₹850</span></div>
+
+       <a href="pay.html" ><button class="checkout-btn">Proceed to Checkout</button></a>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-section">
+        <div>
+            <h3>Customer Service</h3>
+            <p>My Account</p>
+            <p>Checkup</p>
+            <p>FAQ</p>
+            <p>Return</p>
+        </div>
+
+        <div>
+            <h3>Company</h3>
+            <p>About Us</p>
+            <p>Blogs</p>
+            <p>Contact Us</p>
+            <p>Career</p>
+        </div>
+
+        <div>
+            <h3>Information</h3>
+            <p>Privacy</p>
+            <p>Terms & Condition</p>
+            <p>Customer Feedback</p>
+        </div>
+
+        <div>
+            <h3>Contact</h3>
+            <p>Email: Bakery@gmail.com</p>
+            <p>Mobile: 123-456-789</p>
+            <p>Address: 12, North City</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+let qty = 1;
+let pricePerItem = 850;
+
+function increase(){
+    qty++;
+    document.getElementById("qty").innerText = qty;
+    updatePrice();
+}
+
+function decrease(){
+    if(qty > 1){
+        qty--;
+        document.getElementById("qty").innerText = qty;
+        updatePrice();
+    }
+}
+
+function updatePrice(){
+    document.getElementById("price").innerText = qty * pricePerItem;
+}
+</script>
+
+</body>
+</html>

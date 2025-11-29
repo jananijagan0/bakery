@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bakery | Checkout</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: #faeff6;
+    }
+
+    /* Top Offer Bar */
+    .top-bar {
+        background: #fff2e5;
+        padding: 8px 0;
+        display: flex;
+        justify-content: space-around;
+        font-size: 14px;
+    }
+
+    /* Header */
+    header {
+        background: white;
+        padding: 15px 30px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .logo {
+        font-size: 28px;
+        font-weight: bold;
+        color: #e78c7c;
+    }
+
+    nav a {
+        margin: 0 15px;
+        text-decoration: none;
+        color: #000;
+        font-size: 16px;
+    }
+
+    .search-box {
+        display: flex;
+        background: #fff;
+        border: 1px solid #aaa;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .search-box input {
+        border: none;
+        padding: 8px 12px;
+        outline: none;
+    }
+
+    .search-box button {
+        border: none;
+        padding: 8px 12px;
+        cursor: pointer;
+        background: transparent;
+    }
+
+    /* Layout */
+    .container {
+        display: flex;
+        padding: 40px 5%;
+        gap: 40px;
+    }
+
+    /* Billing Box */
+    .billing-box {
+        background: #d7b48a;
+        padding: 30px;
+        border-radius: 12px;
+        flex: 2;
+    }
+
+    .billing-box h2 {
+        margin-bottom: 20px;
+    }
+
+    .billing-box label {
+        font-weight: 500;
+    }
+
+    .billing-box input,
+    .billing-box select {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0 18px 0;
+        border-radius: 8px;
+        border: none;
+    }
+
+    .row {
+        display: flex;
+        gap: 20px;
+    }
+
+    .row div {
+        flex: 1;
+    }
+
+    /* Radio Buttons */
+    .radio-box {
+        margin-top: 20px;
+        display: flex;
+        gap: 20px;
+    }
+
+    .radio-box label {
+        background: #fff;
+        padding: 10px 20px;
+        border-radius: 25px;
+        cursor: pointer;
+        border: 1px solid #333;
+    }
+
+    /* Order Summary */
+    .summary-box {
+        background: #fff;
+        padding: 25px;
+        width: 320px;
+        height: fit-content;
+        border-radius: 12px;
+        border: 1px solid #ccc;
+    }
+
+    .summary-box h3 {
+        margin-bottom: 20px;
+    }
+
+    .summary-box .line {
+        display: flex;
+        justify-content: space-between;
+        margin: 10px 0;
+    }
+
+    .summary-box .total {
+        font-size: 22px;
+        font-weight: bold;
+        color: #3a9f5a;
+    }
+
+    .pay-btn {
+        width: 100%;
+        background: #000;
+        color: #fff;
+        border: none;
+        padding: 12px;
+        border-radius: 25px;
+        cursor: pointer;
+        margin-top: 15px;
+        font-size: 15px;
+    }
+
+    /* Footer */
+    footer {
+        background: white;
+        padding: 40px;
+        margin-top: 50px;
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        text-align: left;
+    }
+
+    footer .logo {
+        font-size: 44px;
+    }
+
+    footer div {
+        margin: 15px;
+    }
+
+    footer a {
+        display: block;
+        text-decoration: none;
+        color: #333;
+        margin: 6px 0;
+    }
+
+    .copyright {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 13px;
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- Offer bar -->
+<div class="top-bar">
+    <div>Free Deliver Above 999</div>
+    <div>Get 25%Off for first order</div>
+    <div>Call-123-456-789</div>
+</div>
+
+<!-- Header -->
+<header>
+    <div class="logo">Bakery</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Shop</a>
+        <a href="#">Categories</a>
+        <a href="#">Gallery</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact us</a>
+    </nav>
+
+    <div class="search-box">
+        <input type="text" placeholder="Search product">
+        <button>🔍</button>
+    </div>
+</header>
+
+<!-- Main Layout -->
+<div class="container">
+
+    <!-- Billing Form -->
+    <div class="billing-box">
+        <h2>Billing Details</h2>
+
+        <div class="row">
+            <div>
+                <label>First Name*</label>
+                <input type="text" placeholder="Ex.John">
+            </div>
+
+            <div>
+                <label>Last Name*</label>
+                <input type="text" placeholder="Ex.Doe">
+            </div>
+        </div>
+
+        <label>Country*</label>
+        <select>
+            <option>Select Country</option>
+        </select>
+
+        <label>Street Address*</label>
+        <input type="text" placeholder="Enter Street Address">
+
+        <label>City*</label>
+        <select>
+            <option>Select City</option>
+        </select>
+
+        <label>State*</label>
+        <select>
+            <option>Select State</option>
+        </select>
+
+        <label>Zip Code*</label>
+        <input type="text" placeholder="Select Zipcode">
+
+        <label>Phone*</label>
+        <input type="text" placeholder="Enter Phone number">
+
+        <label>E-Mail*</label>
+        <input type="text" placeholder="Enter Email id">
+
+        <div class="radio-box">
+            <label><input type="radio" name="address"> Use a different billing address</label>
+            <label><input type="radio" name="address"> Same as shipping address</label>
+        </div>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="summary-box">
+        <h3>Order Summary</h3>
+
+        <div class="line">
+            <span>Items</span><span>1</span>
+        </div>
+
+        <div class="line">
+            <span>Subtotal</span><span>Rs.1000</span>
+        </div>
+
+        <div class="line">
+            <span>Shipping</span><span>Rs.0.00</span>
+        </div>
+
+        <div class="line">
+            <span>Taxes</span><span>Rs.00.0</span>
+        </div>
+
+        <div class="line">
+            <span>Coupon Discount</span><span>Rs.150</span>
+        </div>
+
+        <div class="line total">
+            <span>Total</span><span>₹850</span>
+        </div>
+
+      <a href="ordersummary.html"> <button class="pay-btn">Proceed to pay</button></a>
+    </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="logo">Bakery</div>
+
+    <div>
+        <h4>Customer service</h4>
+        <a>My Account</a>
+        <a>Checkup</a>
+        <a>FAQ</a>
+        <a>Return</a>
+    </div>
+
+    <div>
+        <h4>Company</h4>
+        <a>About us</a>
+        <a>Blogs</a>
+        <a>Contact us</a>
+        <a>Career</a>
+    </div>
+
+    <div>
+        <h4>Our information</h4>
+        <a>Privacy</a>
+        <a>Terms & Condition</a>
+        <a>Customer Feed Back</a>
+    </div>
+
+    <div>
+        <h4>Mobile: 123-456-789</h4>
+        <h4>Email: Bakery@gmail.com</h4>
+        <h4>Address : 12,north city-001</h4>
+    </div>
+</footer>
+
+<div class="copyright">
+    © 2025 Bakery, co. All rights reserved. Terms & Conditions | Privacy Policy
+</div>
+
+<script>
+// Example: future JS functions here
+</script>
+
+</body>
+</html>

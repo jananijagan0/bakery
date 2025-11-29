@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Bakery — Home</title>
+<style>
+  :root{
+    --accent:#d9a87c;
+    --accent-dark:#c48a5b;
+    --muted:#777;
+    --bg:#fffdfb;
+    --card:#ffffff;
+    --radius:14px;
+    --maxw:1100px;
+    --text:#222;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    color:var(--text);
+    background:linear-gradient(180deg,#fff 0%, #fffdfb 100%);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* container */
+  .wrap{max-width:var(--maxw);margin:26px auto;padding:0 20px;}
+
+  /* top strip */
+  .top-strip{
+    background:#f6f1ec;
+    color:#333;
+    font-size:14px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:8px 14px;
+    border-radius:10px;
+    margin-bottom:14px;
+  }
+  .top-strip a{color:var(--accent-dark); text-decoration:none; font-weight:600}
+
+  /* header */
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:20px;
+  }
+  .logo{
+    display:flex;align-items:center;gap:10px;
+  }
+  .logo .mark{
+    width:56px;height:56px;border-radius:50%;
+    background:linear-gradient(180deg,var(--accent) 0%, var(--accent-dark) 100%);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;
+    box-shadow:0 6px 18px rgba(0,0,0,.06)
+  }
+  .search{
+    flex:1;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    max-width:620px;
+  }
+  .search input{
+    width:100%;padding:10px 14px;border-radius:10px;border:1px solid #eee;
+    background:#fff;outline:none;font-size:15px;
+    box-shadow:0 2px 8px rgba(48,48,48,0.03);
+  }
+  .header-actions{display:flex;gap:10px;align-items:center}
+  .btn{
+    background:var(--accent);
+    color:#fff;padding:10px 14px;border-radius:10px;border:none;font-weight:600;cursor:pointer;
+  }
+  .secondary{background:transparent;color:var(--text);border:1px solid #eee;padding:8px 12px;border-radius:10px}
+  nav{display:flex;gap:12px;color:var(--muted);font-size:15px}
+  nav a{color:var(--muted);text-decoration:none;padding:6px 8px;border-radius:8px}
+  nav a:hover{color:var(--text)}
+
+  /* hero */
+  .hero{
+    display:grid;
+    grid-template-columns:1fr 430px;
+    gap:30px;
+    align-items:center;
+    margin-bottom:36px;
+    background:transparent;
+  }
+  .hero .content h2{margin:0 0 12px 0;font-size:22px;letter-spacing:0.2px}
+  .hero .content h1{margin:0 0 18px 0;font-size:28px}
+  .hero p{color:var(--muted);line-height:1.6;margin:0 0 18px 0}
+  .cta-row{display:flex;gap:12px;align-items:center}
+  .small-avatars{display:flex;gap:-8px;margin-left:8px}
+  .small-avatars img{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+
+  .chef{
+    display:flex;align-items:center;justify-content:center;
+    background:transparent;border-radius:16px;
+  }
+  .chef img{width:100%;height:auto;border-radius:16px;max-width:430px;box-shadow:0 18px 40px rgba(0,0,0,.08)}
+
+  /* categories */
+  .section-title{text-align:center;margin:22px 0 18px 0}
+  .categories{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+  .card{
+    background:var(--card);
+    border-radius:16px;padding:14px;width:210px;text-align:center;
+    box-shadow:0 8px 24px rgba(0,0,0,.04);border:1px solid #f2f0ee;
+  }
+  .card img{width:100%;height:140px;object-fit:cover;border-radius:12px;margin-bottom:10px}
+  .card h4{margin:0;font-size:15px;color:var(--muted)}
+
+  /* about + image */
+  .about{
+    display:grid;
+    grid-template-columns:1fr 300px;
+    gap:26px;
+    align-items:center;
+    margin-bottom:26px;
+  }
+  .about p{color:var(--muted);line-height:1.7}
+
+  /* faq */
+  .faq{max-width:820px;margin:10px auto 36px auto}
+  .faq .item{border:1px solid #eee;border-radius:12px;margin-bottom:10px;overflow:hidden;background:#fff}
+  .faq .q{padding:14px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+  .faq .q h5{margin:0;font-size:15px}
+  .faq .a{padding:0 16px 16px 16px;color:var(--muted);max-height:0;overflow:hidden;transition:max-height .28s ease}
+
+  /* features row */
+  .features{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;margin-bottom:28px}
+  .feat{flex:1;min-width:160px;background:#fff;padding:12px;border-radius:12px;text-align:center;border:1px solid #faf6f3}
+  .feat h6{margin:8px 0 0 0;font-size:14px;color:var(--muted)}
+
+  /* footer */
+  footer{background:linear-gradient(180deg,#fff 0%, #fff 100%);padding:28px;border-radius:12px;border-top:1px solid #f0ebe6}
+  .footer-inner{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+  .footer-col{min-width:160px}
+  .logo-compact{display:flex;gap:10px;align-items:center}
+  .logo-compact .mark{width:46px;height:46px}
+  .muted-small{color:var(--muted);font-size:13px}
+
+  /* responsive */
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr; padding:10px}
+    .about{grid-template-columns:1fr}
+    .wrap{padding:0 14px}
+    .card{width:48%}
+    nav{display:none}
+    .search{max-width:none}
+  }
+  @media (max-width:560px){
+    .card{width:100%}
+    .features{flex-direction:column}
+    .header-actions{gap:8px}
+    .top-strip{font-size:13px;padding:8px}
+  }
+
+  /* small helpers */
+  .muted{color:var(--muted)}
+  .center{text-align:center}
+  .pill{display:inline-block;padding:8px 12px;border-radius:999px;background:#fff;border:1px dashed #f0e5dd;font-weight:600}
+  .sr-only{position:absolute;left:-9999px}
+  .rotate{transform:rotate(180deg)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- top strip -->
+  <div class="top-strip">
+    <div>Free Delivery Above <strong>₹999</strong> — Get 35% OFF for first order! </div>
+    <div><a href="tel:1234567890">Call: 123-456-789</a></div>
+  </div>
+
+  <!-- header -->
+  <header>
+    <div style="display:flex;align-items:center;gap:18px;">
+      <div class="logo">
+        <div class="mark">B</div>
+        <div>
+          <div style="font-weight:700">Bakery</div>
+          <div class="muted-small muted">Fresh & Tasty</div>
+        </div>
+      </div>
+
+      <nav aria-label="main nav">
+        <a href="input.html">Home</a>
+        <a href="Shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="Gallery.html">Gallery</a>
+        <a href="Blog.html">Blog</a>
+        <a href="Contact Us.html">Contact</a>
+      </nav>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;width:100%;max-width:640px;">
+      <div class="search" aria-hidden="false">
+        <input type="search" placeholder="Search product..." aria-label="Search product">
+        <button class="secondary" onclick="alert('Search placeholder')">Search</button>
+      </div>
+      <div class="header-actions">
+        <button class="secondary">Login</button>
+        <button class="btn">Register</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="content">
+      <h2 id="hero-heading">Baked Fresh Loved Always</h2>
+      <h1>Start your day with the comforting aroma of freshly baked delights</h1>
+      <p>At our bakery, every loaf, pastry, and cake is crafted with premium ingredients and heartfelt passion. Discover the joy of baked with love, served with a smile.</p>
+      <div class="cta-row">
+        <button class="btn" onclick="location.href='#'">Shop Now</button>
+        <button class="secondary">Enquiry</button>
+        <div class="small-avatars" title="Happy customers">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop&crop=faces&h=200" alt="">
+          <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=200&auto=format&fit=crop&crop=faces&h=200" alt="">
+          <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=200&auto=format&fit=crop&crop=faces&h=200" alt="">
+        </div>
+      </div>
+    </div>
+
+    <div class="chef" aria-hidden="false">
+      <!-- chef image: change URL to your own -->
+      <img src="1aad7682-0a90-4b6a-9727-9d633770dbcb-removebg-preview 1.jpg" alt="Chef preparing food">
+    </div>
+  </section>
+
+  <!-- categories -->
+  <div class="section-title">
+    <h3 style="margin:0">Find Your categories</h3>
+    <p class="muted">SEASON <strong style="color:var(--accent-dark)">Bakery</strong> GET <strong style="color:#2aaa3b">30% OFF</strong></p>
+  </div>
+
+  <div class="categories" role="list">
+    <div class="card" role="listitem">
+      <img src="Group 30732.jpg" alt="Cake">
+      <h4>Cakes</h4>
+    </div>
+    <div class="card" role="listitem">
+      <img src="Frame 427318917.jpg"Cookies">
+      <h4>Cookies & Biscuits</h4>
+    </div>
+    <div class="card" role="listitem">
+      <img src="Delicious buttery croissant pastry baked breakfast… 4.jpg" alt="Breads">
+      <h4>Breads</h4>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section class="about" aria-labelledby="about-heading">
+    <div>
+      <h3 id="about-heading">About us</h3>
+      <p style="margin-top:8px;font-weight:600">Crafting Sweet Moments One Bake at a Time</p>
+      <p>At <strong>Bakery</strong> we believe baking is more than just a recipe — it’s an emotion. From our cozy kitchen to your table, each treat is baked with love, passion and a pinch of perfection. We use traditional methods and carefully sourced ingredients to bring you fresh-made goodness every day.</p>
+    </div>
+    <div style="text-align:center">
+      <img src="5949fa08-dbf2-423c-b74a-08f5fa210ebc-removebg-preview 1.jpg" alt="Baker" style="border-radius:14px;max-width:260px">
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" aria-labelledby="faq-heading">
+    <h3 id="faq-heading" class="center">Frequently Asked Questions</h3>
+    <div style="height:10px"></div>
+
+    <div class="item">
+      <div class="q" tabindex="0" role="button" aria-expanded="false">
+        <h5>1. Do you bake fresh every day?</h5>
+        <div class="arrow">+</div>
+      </div>
+      <div class="a">
+        <p>Yes! All our products are freshly baked every morning using high-quality ingredients. We prioritize freshness and flavor so every bite feels special.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="q" tabindex="0" role="button" aria-expanded="false">
+        <h5>2. Do you offer custom cakes for special occasions?</h5>
+        <div class="arrow">+</div>
+      </div>
+      <div class="a">
+        <p>Absolutely — we make custom cakes for birthdays, weddings and other events. Orders should be placed in advance to ensure availability.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="q" tabindex="0" role="button" aria-expanded="false">
+        <h5>3. Can I pre-order for a specific date?</h5>
+        <div class="arrow">+</div>
+      </div>
+      <div class="a">
+        <p>Yes, we accept pre-orders. You can schedule delivery or pickup in advance through our website or by calling our store.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- small features -->
+  <div class="features">
+    <div class="feat">
+      <div style="font-size:22px;font-weight:700">🚚</div>
+      <h6>Free shipping</h6>
+      <div class="muted-small muted">Free shipping on orders above ₹999</div>
+    </div>
+    <div class="feat">
+      <div style="font-size:22px;font-weight:700">🔒</div>
+      <h6>Secure payment</h6>
+      <div class="muted-small muted">Multiple safe payment options</div>
+    </div>
+    <div class="feat">
+      <div style="font-size:22px;font-weight:700">🕘</div>
+      <h6>24/7 Support</h6>
+      <div class="muted-small muted">Always here to help</div>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-col">
+        <div class="logo-compact">
+          <div class="mark">B</div>
+          <div>
+            <div style="font-weight:700">Bakery</div>
+            <div class="muted-small muted">Sweet Moments Daily</div>
+          </div>
+        </div>
+        <div style="height:8px"></div>
+        <div class="muted-small muted">© <span id="yr"></span> Bakery. All rights reserved.</div>
+      </div>
+
+      <div class="footer-col muted-small">
+        <div style="font-weight:700;margin-bottom:6px">Customer service</div>
+        <div>My Account</div>
+        <div>Checkout</div>
+        <div>FAQ</div>
+        <div>Return</div>
+      </div>
+
+      <div class="footer-col muted-small">
+        <div style="font-weight:700;margin-bottom:6px">Company</div>
+        <div>About us</div>
+        <div>Blog</div>
+        <div>Contact us</div>
+        <div>Careers</div>
+      </div>
+
+      <div class="footer-col muted-small">
+        <div style="font-weight:700;margin-bottom:6px">Contact</div>
+        <div>Mobile: 123-456-789</div>
+        <div>Email: bakery@email.com</div>
+        <div>Address: 12, Sample Street</div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // set copyright year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // FAQ accordion
+  document.querySelectorAll('.faq .item').forEach(function(item){
+    var q = item.querySelector('.q');
+    var a = item.querySelector('.a');
+    var arrow = q.querySelector('.arrow');
+
+    function toggle(){
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      if(expanded){
+        q.setAttribute('aria-expanded','false');
+        a.style.maxHeight = null;
+        arrow.textContent = '+';
+      } else {
+        // close others
+        document.querySelectorAll('.faq .item .q').forEach(function(otherQ){
+          if(otherQ !== q){
+            otherQ.setAttribute('aria-expanded','false');
+            var otherA = otherQ.parentNode.querySelector('.a');
+            if(otherA) otherA.style.maxHeight = null;
+            var oarrow = otherQ.querySelector('.arrow');
+            if(oarrow) oarrow.textContent = '+';
+          }
+        });
+        q.setAttribute('aria-expanded','true');
+        a.style.maxHeight = a.scrollHeight + 'px';
+        arrow.textContent = '−';
+      }
+    }
+
+    q.addEventListener('click', toggle);
+    q.addEventListener('keypress', function(e){ if(e.key === 'Enter' || e.key === ' ') toggle(); });
+  });
+
+  // ensure FAQ panels stay open properly after load if expanded (none by default)
+  window.addEventListener('load', function(){
+    document.querySelectorAll('.faq .item .q[aria-expanded="true"]').forEach(function(q){
+      var a = q.parentNode.querySelector('.a');
+      if(a) a.style.maxHeight = a.scrollHeight + 'px';
+    });
+  });
+</script>
+</body>
+</html>
